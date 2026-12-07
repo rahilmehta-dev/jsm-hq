@@ -150,6 +150,11 @@ function AgentRow({ agent, expanded, onToggle, onRemove }: { agent: AgentConfig;
               onCommit={(v) => set({ model: v.trim() })}
             />
           </Field>}
+          {agent.cli === "claude" && !onOllama && !onLocal && (
+            <Field label="Advisor model" hint="Optional. A stronger model this agent consults before big decisions, when stuck, and before saying it's done. Opus is a good choice. Uses more tokens. Applies next time the agent starts.">
+              <CommitInput className="field" value={agent.advisor ?? ""} placeholder="None" list="claude-advisor-models" onCommit={(v) => set({ advisor: v.trim() })} />
+            </Field>
+          )}
           <Field label="Skills" hint="Comma separated. Copied into the agent's .claude/skills.">
             <CommitInput
               className="field"
@@ -432,6 +437,11 @@ function AddAgent() {
         <option value="opus" />
         <option value="sonnet" />
         <option value="haiku" />
+      </datalist>
+      <datalist id="claude-advisor-models">
+        <option value="opus" />
+        <option value="sonnet" />
+        <option value="fable" />
       </datalist>
       <datalist id="role-suggestions">
         {ROLE_SUGGESTIONS.map((r) => (

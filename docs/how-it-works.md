@@ -26,6 +26,8 @@ What HQ does behind the office: where agents work, how they talk, what reaches G
 
 **Model provider.** Claude Code and Codex agents can run on a local model through [Ollama](https://ollama.com): set **Model provider** to **Ollama** and a model in Settings → Team. HQ starts Claude Code with `ANTHROPIC_BASE_URL` pointing at Ollama (with a placeholder token and `--model <model>`), and writes an Ollama provider into the agent's Codex config. Everything else (hooks, the HQ tools, messages) is unchanged. Gemini CLI has no local-model path. A sandbox reaches Ollama at `host.docker.internal:11434`; the address is configurable for an Ollama box on your network.
 
+**Advisor model.** A Claude Code agent can consult a stronger model before big decisions, when it is stuck, and before saying a task is done (Claude Code's advisor tool). Set **Advisor model** in Settings → Team, for example `opus`; leave it empty for none. HQ writes it as `advisorModel` in the agent's `.claude/settings.local.json`, so a pairing Claude Code doesn't accept leaves the advisor off instead of stopping the agent. It uses more tokens. It needs the Anthropic API, so it isn't available on Ollama or a local server.
+
 New teams get names from The Office: Michael leads, then Dwight, Jim, Pam and so on. Rename them any time.
 
 ## The rooms
@@ -131,6 +133,7 @@ HQ never stores key values and never reads your env files.
 | Font: Pixel, Clean or Mono | Settings → Project | Right away, in this browser only. The office itself stays pixel. |
 | Review tool | Settings → Workflow | Right away |
 | Agents, roles, CLI, mode, model provider | Settings → Team | Next time the agent starts |
+| Advisor model | Settings → Team | Next time the agent starts |
 | CPU and memory | Settings → Sandbox | After **Recreate sandbox** |
 | MCP servers per agent | Settings → MCP | Right away for new servers |
 

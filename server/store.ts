@@ -80,6 +80,8 @@ export function loadConfig(repo: RepoInfo, port: number): { config: HqConfig; is
       a.cli ??= "claude";
       // Absent = the CLI's own account. A hand-edited or unknown value falls back to that too.
       if (!((a.provider === "ollama" && supportsOllama(a.cli)) || (a.provider === "local" && supportsLocalServer(a.cli)))) delete a.provider;
+      // The advisor needs the Anthropic API: only Claude Code on its own account has one.
+      if (a.cli !== "claude" || a.provider || typeof a.advisor !== "string" || !a.advisor.trim()) delete a.advisor;
       a.sandbox.resources ??= { cpus: null, memoryGb: null };
       // Phase D: policy level, proxy and secret names moved to sbx itself.
       const old = a.sandbox as unknown as Record<string, unknown>;

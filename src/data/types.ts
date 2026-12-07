@@ -75,6 +75,8 @@ export interface AgentConfig {
   ollamaModel?: string;
   /** The model id to run when provider is "local" (one of the server's /v1/models, for example "q2_0"). */
   localModel?: string;
+  /** Optional advisor model for Claude Code agents on the default provider; absent or "" = no advisor. */
+  advisor?: string;
 }
 
 /** An MCP server registered with Docker Sandboxes (`sbx mcp ls`). */
@@ -637,7 +639,7 @@ export interface WelcomeInput {
 }
 
 export type AgentPatch = Partial<
-  Pick<AgentConfig, "name" | "role" | "cli" | "model" | "mode" | "color" | "skills" | "roleMd" | "workspacePath" | "provider" | "ollamaModel" | "localModel">
+  Pick<AgentConfig, "name" | "role" | "cli" | "model" | "mode" | "color" | "skills" | "roleMd" | "workspacePath" | "provider" | "ollamaModel" | "localModel" | "advisor">
 >;
 
 export interface WorkflowPatch {
