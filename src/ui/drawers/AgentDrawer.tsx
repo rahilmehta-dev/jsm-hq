@@ -32,7 +32,7 @@ export function AgentDrawer({ id, initialTab }: { id: string; initialTab?: Agent
             <StateChip state={status.state} />
           </div>
           <div className="truncate font-term text-[17px] text-muted">
-            {agent.role} · {CLI_LABEL[agent.cli]}{agent.provider === "ollama" ? ` on Ollama ${agent.ollamaModel || "(no model set)"}` : agent.model ? ` ${agent.model}` : ""} · {agent.mode === "sandbox" ? "Docker Sandbox" : "Local mode"}
+            {agent.role} · {CLI_LABEL[agent.cli]}{agent.provider === "ollama" ? ` on Ollama ${agent.ollamaModel || "(no model set)"}` : agent.model ? ` ${agent.model}` : ""}{agent.advisor ? ` + ${agent.advisor} advisor` : ""} · {agent.mode === "sandbox" ? "Docker Sandbox" : "Local mode"}
           </div>
         </div>
       </DrawerHeader>

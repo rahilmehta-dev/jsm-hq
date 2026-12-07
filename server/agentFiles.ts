@@ -203,6 +203,10 @@ export function writeSettings(dir: string, agent: AgentConfig, port: number, tok
       ours.unshift({ type: "command", command: script ? `node "${script}" --print-role ${MARK_ARG}` : `cat "$CLAUDE_PROJECT_DIR/${ROLE_FILE}" 2>/dev/null || true ${MARK}` });
     hooks[event] = [...kept, event === "PreToolUse" || event === "PostToolUse" ? { matcher: "*", hooks: ours } : { hooks: ours }];
   }
+  // The setting, not `--advisor`: the flag makes Claude Code exit at launch on an invalid pairing.
+  const advisor = agent.advisor?.trim();
+  if (advisor) settings.advisorModel = /^(opus|sonnet|fable)$/i.test(advisor) ? advisor.toLowerCase() : advisor;
+  else delete settings.advisorModel;
   // Let the agent use the Team MCP without a permission prompt for every call.
   const allow = new Set([...(settings.permissions?.allow ?? []), "mcp__hq"]);
   agentWrite(dir, file, JSON.stringify({ ...settings, hooks, permissions: { ...(settings.permissions ?? {}), allow: [...allow] } }, null, 2) + "\n");

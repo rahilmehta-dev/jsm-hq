@@ -167,6 +167,8 @@ export function makeCommands(hub: Hub, sessions: Sessions, planner: Planner, inb
       if (typeof p.ollamaModel === "string") agent.ollamaModel = str(p.ollamaModel, 100).trim();
       if (typeof p.localModel === "string") agent.localModel = str(p.localModel, 100).trim();
       if (!supportsOllama(agent.cli)) delete agent.provider;
+      if (typeof p.advisor === "string") agent.advisor = str(p.advisor, 100).trim();
+      if (!agent.advisor || agent.cli !== "claude" || agent.provider) delete agent.advisor; // same rule as on load
       if (p.workspacePath !== undefined) agent.workspacePath = p.workspacePath ? str(p.workspacePath, 500).trim() || null : null;
       hub.configChanged();
       // Codex and Gemini agents add their own setup checks.
